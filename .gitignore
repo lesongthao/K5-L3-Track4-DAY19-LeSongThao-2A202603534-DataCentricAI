@@ -1,0 +1,16 @@
+d19/
+/d19-cu*/
+/.d19-dung-*/
+visdrone_goc/
+runs_d19/
+.venv/
+/_lat.jpg
+/_toi.jpg
+/submission/*
+!/submission/ket_qua.json
+!/submission/manifest_D19-v2.json
+!/submission/bonus.md
+submission.zip
+*.pt
+.ipynb_checkpoints/
+.DS_Store
