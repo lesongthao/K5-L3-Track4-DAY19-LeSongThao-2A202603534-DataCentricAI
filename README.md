@@ -5,6 +5,28 @@
 
 ---
 
+## Quy trình Data-Centric AI
+
+```mermaid
+flowchart LR
+    Raw["D19-thô (58 phiên chồng, lỗi nhãn)"] --> Audit["Kiểm toán SHA-256 & dHash (Bỏ 10 trùng)"]
+    Audit --> Split["Chia tầng theo phiên (0 phiên chồng)"]
+    Split --> Clean["Cắt biên L05 (400 hộp) & Cách ly L03, L07"]
+    Clean --> V1["D19-v1 (637 train / 180 val)"]
+    V1 --> Pool["Chính sách K: +60 khung pool (19 phiên, 8 tối)"]
+    Pool --> V2["D19-v2 & Manifest SHA (7233b27c029493a4)"]
+    V2 --> Eval["Đo Test niêm phong (234 khung / 24 phiên)"]
+
+    classDef raw fill:#eff6ff,stroke:#2563eb,color:#1e3a8a,stroke-width:1.5px;
+    classDef proc fill:#f5f3ff,stroke:#7c3aed,color:#4c1d95,stroke-width:1.5px;
+    classDef out fill:#ecfdf5,stroke:#059669,color:#064e3b,stroke-width:1.5px;
+    class Raw,Audit,Split raw;
+    class Clean,V1,Pool proc;
+    class V2,Eval out;
+```
+
+---
+
 ## Tóm tắt kết quả trên tập test niêm phong
 
 `TEST_SHA`: `85e9b4cdf96ce75e9e0e6f5239948e64212eb5ab91a491a5a683ef5fd8235e60` (234 khung / 24 phiên; lát tối `do_sang < 70`: 42 khung, 847 người, 10 phiên có người).
